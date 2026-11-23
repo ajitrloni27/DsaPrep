@@ -13,31 +13,60 @@ export const topics: Topic[] = [
         difficulty: 'Easy',
         description:
           'Given two numbers `a` and `b`, swap their values such that `a` gets the value of `b` and `b` gets the value of `a`. Demonstrate solutions both with a temporary variable and without using extra memory (using arithmetic addition/subtraction or bitwise XOR).',
-        inputFormat: 'Two integers `a` and `b`.',
-        outputFormat: 'Two integers representing swapped values `a` and `b`.',
+        inputFormat: 'Two integers `a` and `b`, each on a new line.',
+        outputFormat: 'Two integers representing swapped values `a` and `b`, separated by a space.',
         constraints: [
           '-10^9 <= a, b <= 10^9',
           'Demonstrate with and without temporary variable',
         ],
         testCases: [
           {
-            input: 'a = 5, b = 10',
-            output: 'a = 10, b = 5',
+            input: '5\n10',
+            output: '10 5',
             explanation: 'Initial values are a=5, b=10. After swapping, a becomes 10 and b becomes 5.',
           },
           {
-            input: 'a = -3, b = 7',
-            output: 'a = 7, b = -3',
+            input: '-3\n7',
+            output: '7 -3',
             explanation: 'Initial values are a=-3, b=7. After swapping, a becomes 7 and b becomes -3.',
           },
           {
-            input: 'a = 0, b = 0',
-            output: 'a = 0, b = 0',
+            input: '0\n0',
+            output: '0 0',
             explanation: 'Both values are 0. After swapping, values remain 0.',
           },
         ],
+        starterCode: {
+          java: `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        
+        // TODO: Swap the values of a and b
+        
+        System.out.println(a + " " + b);
+    }
+}`,
+          python: `def main():
+    # Read two integers from stdin
+    a = int(input())
+    b = int(input())
+    
+    # TODO: Swap the values of a and b
+    
+    print(f"{a} {b}")
+
+if __name__ == "__main__":
+    main()`,
+        },
         solutions: {
-          java: `public class Solution {
+          java: `import java.util.Scanner;
+
+public class Main {
     // Method 1: Using a temporary variable
     public static int[] swapWithTemp(int a, int b) {
         int temp = a;
@@ -55,12 +84,18 @@ export const topics: Topic[] = [
     }
 
     public static void main(String[] args) {
-        int a = 5, b = 10;
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNextInt()) return;
+        int a = sc.nextInt();
+        int b = sc.nextInt();
+        
         int[] result = swapWithoutTemp(a, b);
-        System.out.println("a = " + result[0] + ", b = " + result[1]);
+        System.out.println(result[0] + " " + result[1]);
     }
 }`,
-          python: `def swap_with_temp(a: int, b: int) -> tuple[int, int]:
+          python: `import sys
+
+def swap_with_temp(a: int, b: int) -> tuple[int, int]:
     """Swap two numbers using a temporary variable."""
     temp = a
     a = b
@@ -74,13 +109,16 @@ def swap_without_temp(a: int, b: int) -> tuple[int, int]:
     a = a ^ b
     return a, b
 
-# Pythonic tuple unpacking:
-# a, b = b, a
+def main():
+    data = sys.stdin.read().split()
+    if not data:
+        return
+    a, b = int(data[0]), int(data[1])
+    a, b = swap_without_temp(a, b)
+    print(f"{a} {b}")
 
 if __name__ == "__main__":
-    a, b = 5, 10
-    a, b = swap_without_temp(a, b)
-    print(f"a = {a}, b = {b}")`,
+    main()`,
         },
         complexity: {
           time: 'O(1)',
@@ -93,31 +131,54 @@ if __name__ == "__main__":
         difficulty: 'Easy',
         description:
           'Given a string or an integer `s`, determine whether it is a palindrome. A sequence is a palindrome if it reads the same backward as forward.',
-        inputFormat: 'A string or integer input `s`.',
-        outputFormat: 'Return `true` if the input is a palindrome, otherwise return `false`.',
+        inputFormat: 'A string or integer input `s` on a single line.',
+        outputFormat: 'Print "true" if the input is a palindrome, otherwise print "false".',
         constraints: [
           'Input can be numeric or alphanumeric string',
           'Length of string <= 10^5 or -2^31 <= integer <= 2^31 - 1',
         ],
         testCases: [
           {
-            input: 's = "madam"',
+            input: 'madam',
             output: 'true',
             explanation: '"madam" reversed is "madam", so it is a palindrome.',
           },
           {
-            input: 's = "hello"',
+            input: 'hello',
             output: 'false',
             explanation: '"hello" reversed is "olleh", which does not match.',
           },
           {
-            input: 's = "12321"',
+            input: '12321',
             output: 'true',
             explanation: '"12321" reversed is "12321", so it is a palindrome.',
           },
         ],
+        starterCode: {
+          java: `import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNext()) return;
+        String s = sc.next();
+        
+        // TODO: Check if s is palindrome and print "true" or "false"
+        
+    }
+}`,
+          python: `def main():
+    s = input().strip()
+    
+    # TODO: Check if s is palindrome and print "true" or "false"
+
+if __name__ == "__main__":
+    main()`,
+        },
         solutions: {
-          java: `public class Solution {
+          java: `import java.util.Scanner;
+
+public class Main {
     // Checks if a string is palindrome using two pointers
     public static boolean isPalindrome(String s) {
         if (s == null) return false;
@@ -133,51 +194,32 @@ if __name__ == "__main__":
         return true;
     }
 
-    // Number palindrome check without string conversion
-    public static boolean isNumberPalindrome(int x) {
-        if (x < 0 || (x % 10 == 0 && x != 0)) return false;
-        
-        int revertedNumber = 0;
-        while (x > revertedNumber) {
-            revertedNumber = revertedNumber * 10 + x % 10;
-            x /= 10;
-        }
-        return x == revertedNumber || x == revertedNumber / 10;
-    }
-
     public static void main(String[] args) {
-        System.out.println(isPalindrome("madam")); // true
-        System.out.println(isPalindrome("hello")); // false
-        System.out.println(isPalindrome("12321")); // true
+        Scanner sc = new Scanner(System.in);
+        if (!sc.hasNext()) return;
+        String s = sc.next();
+        System.out.println(isPalindrome(s) ? "true" : "false");
     }
 }`,
-          python: `def is_palindrome(s: str | int) -> bool:
+          python: `import sys
+
+def is_palindrome(s: str) -> bool:
     """Checks if a string or integer is a palindrome."""
-    text = str(s)
-    left, right = 0, len(text) - 1
-    
+    left, right = 0, len(s) - 1
     while left < right:
-        if text[left] != text[right]:
+        if s[left] != s[right]:
             return False
         left += 1
         right -= 1
-        
     return True
 
-# Alternative numeric-only check without string conversion
-def is_number_palindrome(x: int) -> bool:
-    if x < 0 or (x % 10 == 0 and x != 0):
-        return False
-    reverted = 0
-    while x > reverted:
-        reverted = reverted * 10 + x % 10
-        x //= 10
-    return x == reverted or x == reverted // 10
+def main():
+    text = sys.stdin.read().strip()
+    if text:
+        print("true" if is_palindrome(text) else "false")
 
 if __name__ == "__main__":
-    print(is_palindrome("madam"))  # True
-    print(is_palindrome("hello"))  # False
-    print(is_palindrome("12321"))  # True`,
+    main()`,
         },
         complexity: {
           time: 'O(N) where N is length of input',

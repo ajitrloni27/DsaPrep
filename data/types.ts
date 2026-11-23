@@ -15,6 +15,10 @@ export interface Question {
   outputFormat?: string;
   constraints: string[];
   testCases: [TestCase, TestCase, TestCase];
+  starterCode: {
+    java: string;
+    python: string;
+  };
   solutions: {
     java: string;
     python: string;

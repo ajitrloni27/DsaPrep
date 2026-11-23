@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { getAllTopics, getTotalQuestionsCount } from '@/data/topics';
 import { TopicIcon } from '@/components/TopicIcon';
-import { ArrowRight, Github, Sparkles } from 'lucide-react';
+import { Github, Sparkles } from 'lucide-react';
 
 export const metadata = {
   title: 'DSAPrep - Master Data Structures & Algorithms',
@@ -48,8 +48,7 @@ export default function HomePage() {
               href="/topics"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base shadow-sm hover:shadow-md transition-all group"
             >
-              <span>Start Practicing</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              <span>Start Practicing →</span>
             </Link>
 
             <a
@@ -72,30 +71,21 @@ export default function HomePage() {
             {/* Stat 1: [N]+ Topics */}
             <div className="px-8 py-3 w-full sm:w-auto">
               <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-500">
-                {totalTopicsCount}+
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
-                Topics
+                {`${totalTopicsCount}+ Topics`}
               </div>
             </div>
 
             {/* Stat 2: [N]+ Questions */}
             <div className="px-8 py-3 w-full sm:w-auto">
               <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-500">
-                {totalQuestionsCount}+
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
-                Questions
+                {`${totalQuestionsCount}+ Questions`}
               </div>
             </div>
 
             {/* Stat 3: 100% Free & Open Source */}
             <div className="px-8 py-3 w-full sm:w-auto">
               <div className="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-blue-500">
-                100%
-              </div>
-              <div className="text-xs sm:text-sm font-medium text-slate-500 dark:text-slate-400 mt-1">
-                Free &amp; Open Source
+                100% Free &amp; Open Source
               </div>
             </div>
           </div>
@@ -150,8 +140,7 @@ export default function HomePage() {
             href="/topics"
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-blue-600 dark:text-blue-400 font-semibold text-sm shadow-sm transition-all group"
           >
-            <span>Browse All {totalTopicsCount} Topics</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <span>{`Browse All ${totalTopicsCount} Topics →`}</span>
           </Link>
         </div>
       </section>
@@ -172,8 +161,7 @@ export default function HomePage() {
             href="/topics"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-xl bg-white text-blue-600 hover:bg-blue-50 font-bold text-base shadow-lg hover:shadow-xl transition-all group"
           >
-            <span>Get Started</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <span>Get Started →</span>
           </Link>
         </div>
       </section>
