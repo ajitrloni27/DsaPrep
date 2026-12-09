@@ -2,7 +2,7 @@ import { Topic } from './types';
 
 export const topics: Topic[] = [
   {
-    slug: 'basics',
+    slug: 'basics',             
     title: 'Basics',
     description: 'Foundational programming building blocks, variables, arithmetic, and basic logic.',
     icon: 'Terminal',
