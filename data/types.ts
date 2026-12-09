@@ -23,7 +23,7 @@ export interface Question {
     java: string;
     python: string;
   };
-  complexity: {
+  complexity: {         
     time: string;
     space: string;
   };
