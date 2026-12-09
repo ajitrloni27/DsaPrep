@@ -7,7 +7,7 @@ export interface TestCase {
 }
 
 export interface Question {
-  slug: string;
+  slug: string;           
   title: string;
   difficulty: Difficulty;
   description: string;
