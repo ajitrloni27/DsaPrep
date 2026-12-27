@@ -6,7 +6,7 @@ export const topics: Topic[] = [
     title: 'Basics',
     description: 'Foundational programming building blocks, variables, arithmetic, and basic logic.',
     icon: 'Terminal',
-    questions: [
+    questions: [   
       {
         slug: 'swap-two-numbers',
         title: 'Swap Two Numbers',
