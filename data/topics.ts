@@ -81,7 +81,7 @@ public class Main {
         b = a ^ b;
         a = a ^ b;
         return new int[]{a, b};
-    }
+    }    
 
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
