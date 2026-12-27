@@ -1,6 +1,6 @@
 import { Topic } from './types';
 
-export const topics: Topic[] = [
+export const topics: Topic[] = [  
   {
     slug: 'basics',             
     title: 'Basics',
