@@ -4,7 +4,7 @@ export interface TestCase {
   input: string;
   output: string;
   explanation: string;
-}
+}  
 
 export interface Question {
   slug: string;           
