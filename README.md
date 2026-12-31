@@ -4,7 +4,7 @@ A free, open-source platform to practice Data Structures & Algorithms through in
 
 Built with **Next.js 15 (App Router)**, **TypeScript**, and **Tailwind CSS**.
 
----
+---  
 
 ## 🌟 Features
 
